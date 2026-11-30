@@ -1,0 +1,25 @@
+diff --git a/src/main/java/com/shopflow/orders/order/OrderService.java b/src/main/java/com/shopflow/orders/order/OrderService.java
+index 4fb9356..bc841f4 100644
+--- a/src/main/java/com/shopflow/orders/order/OrderService.java
++++ b/src/main/java/com/shopflow/orders/order/OrderService.java
+@@ -1,7 +1,6 @@
+ package com.shopflow.orders.order;
+ 
+ import com.shopflow.orders.common.InvalidOrderException;
+-import com.shopflow.orders.common.OrderNotFoundException;
+ import com.shopflow.orders.order.dto.CreateOrderRequest;
+ import com.shopflow.orders.order.dto.OrderItemRequest;
+ import com.shopflow.orders.order.dto.OrderResponse;
+@@ -64,9 +63,9 @@ public class OrderService {
+ 
+     @Transactional(readOnly = true)
+     public OrderResponse getById(Long id) {
+-        Order order = orderRepository.findById(id)
+-                .orElseThrow(() -> new OrderNotFoundException(id));
+-        return OrderResponse.from(order);
++        return orderRepository.findById(id)
++                .map(OrderResponse::from)
++                .orElse(null);
+     }
+ 
+     @Transactional(readOnly = true)

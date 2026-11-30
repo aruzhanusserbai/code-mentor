@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/shopflow/orders/order/OrderService.java b/src/main/java/com/shopflow/orders/order/OrderService.java
+index 4fb9356..b5d26f4 100644
+--- a/src/main/java/com/shopflow/orders/order/OrderService.java
++++ b/src/main/java/com/shopflow/orders/order/OrderService.java
+@@ -71,7 +71,7 @@ public class OrderService {
+ 
+     @Transactional(readOnly = true)
+     public List<OrderResponse> getAll() {
+-        return orderRepository.findAll(Sort.by("id")).stream()
++        return orderRepository.findAll(Sort.by(Sort.Direction.DESC, "id")).stream()
+                 .map(OrderResponse::from)
+                 .toList();
+     }

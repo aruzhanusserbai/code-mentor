@@ -1,0 +1,13 @@
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+index 110a757..81a31d7 100644
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -4,6 +4,8 @@ server:
+ spring:
+   application:
+     name: orders-service
++  jackson:
++    property-naming-strategy: SNAKE_CASE
+   web:
+     locale: en
+     locale-resolver: fixed

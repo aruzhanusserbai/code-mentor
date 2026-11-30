@@ -1,0 +1,20 @@
+diff --git a/src/main/java/com/shopflow/orders/order/OrderService.java b/src/main/java/com/shopflow/orders/order/OrderService.java
+index 4fb9356..0ef8341 100644
+--- a/src/main/java/com/shopflow/orders/order/OrderService.java
++++ b/src/main/java/com/shopflow/orders/order/OrderService.java
+@@ -2,6 +2,7 @@ package com.shopflow.orders.order;
+ 
+ import com.shopflow.orders.common.InvalidOrderException;
+ import com.shopflow.orders.common.OrderNotFoundException;
++import com.shopflow.orders.common.ProductNotFoundException;
+ import com.shopflow.orders.order.dto.CreateOrderRequest;
+ import com.shopflow.orders.order.dto.OrderItemRequest;
+ import com.shopflow.orders.order.dto.OrderResponse;
+@@ -78,6 +79,6 @@ public class OrderService {
+ 
+     private Product findProduct(Long productId) {
+         return productRepository.findById(productId)
+-                .orElseThrow(() -> new InvalidOrderException("Product " + productId + " does not exist"));
++                .orElseThrow(() -> new ProductNotFoundException(productId));
+     }
+ }

@@ -697,3 +697,65 @@ postponed to the eval, where it can be measured instead of guessed. Retry
 every empty reply: an empty reply that is not cut by the limit is a different
 problem, so it stays a miss. Raise the token limit again: D30 shows the model
 can use any limit.
+
+## D32 — Eval baseline: the same model without tool use and without the agent's system prompt (30 Nov 2026)
+
+**What.** The baseline in the eval is the same OpenRouter model as the agent,
+called once with a plain prompt ("find the bug") plus the same failing test
+output, service log and source files the agent could read. No tool use, no
+agent system prompt, no hint levels, no spoiler rule. In code and docs it is
+named exactly that: "same model, without tool use and without the agent's
+system prompt". It is not called "ChatGPT".
+
+**Why.** PLAN.md said "plain ChatGPT with a simple prompt". Pasting 15 bugs by
+hand into a web chat cannot be repeated and is not automatic, and its model
+and version are not known. With the same model the comparison isolates what
+the agent adds (tools, prompt, levels), not the difference between models.
+
+**Alternatives.** ChatGPT in the browser: closer to the wording of PLAN.md,
+but 15+ manual copy-pastes, a hidden model version, no rerun. A different,
+stronger model as baseline: mixes two effects (model and agent design).
+
+## D33 — Eval bugs are tickets 3–15 for the agent (30 Nov 2026)
+
+**What.** Each seeded bug `bug-NN` is presented to the agent as ticket NN: a
+symptom-only report `eval/bugs/tickets/ticket-NN.md` and black-box tests
+`eval/bugs/tests/ticket_NN/`. The eval passes them with the existing agent
+flags `--tickets-dir` and `--tests-dir`, so the agent code does not change.
+The bug tests reuse the `base_url` fixture, moved from
+`tests/tickets/conftest.py` to `tests/tickets/fixtures.py` so both test trees
+can import it.
+
+**Why.** The agent is evaluated in exactly the mode students get: a ticket,
+failing tests of that ticket, logs, `run_test` on its own suite. The report
+gives only the symptom, like a real bug report, so the cause must come from
+the agent's work, not from the ticket text.
+
+**Alternatives.** A separate eval mode in the agent: more code, and the eval
+would measure a different path than production. One shared contract test
+suite for all bugs: the agent would also see failures unrelated to its bug,
+and `run_test` would mix them. Putting the bug tests into `tests/tickets/`:
+students would see "tickets" 3–15 that do not exist for them.
+
+## D34 — Bug-11: a plain HQL join does not duplicate entities in Hibernate 6 (30 Nov 2026)
+
+**What.** Seeded bug 11 ("GET /orders lists an order with N items N times")
+is a native SQL query in `OrderRepository`:
+`SELECT o.* FROM orders o JOIN order_items i ON i.order_id = o.id ORDER BY o.id`.
+With this query the bug's own tests fail in 3 of 3 runs.
+
+**Where the AI assistant was wrong.** The first version used the HQL query
+`select o from Order o join o.items order by o.id`. Claude Code assumed that a
+plain (non-fetch) join returns the same entity once per joined row, as in
+Hibernate 5. In Hibernate 6 duplicate entity results of an HQL query are
+removed by default, so the list had no duplicates and the bug's tests passed.
+The mistake was caught by `eval/check_dataset.py` (each bug must break its own
+tests), not by reading the patch: the patch looked plausible.
+
+**Why native SQL.** Hibernate does not de-duplicate native query results, so
+the symptom stays the same and is deterministic. The cause is still a JPA/SQL
+query mistake, which is the category this bug covers.
+
+**Alternatives.** Keep HQL and return a projection (tuples) instead of
+entities: more code and less realistic. Choose a different JPA bug: would
+lose a well-known bug pattern that juniors meet in older code.

@@ -2,8 +2,15 @@
 # Used by the eval to check whether the agent found the cause and location.
 # Paths are relative to template/.
 #
-# Ticket bugs live in the template itself (no patch needed);
-# the other seeded bugs will be patches applied to the reference solution.
+# How the buggy service for one entry is built (see eval/reference/README.md):
+# - patch: null  -> a ticket bug that ships in the template: the reference
+#   solution without that ticket's reference patch.
+# - patch: <file> -> the reference solution + this patch (eval/bugs/patches/).
+#
+# The agent sees each bug as a ticket: the symptom-only report
+# eval/bugs/tickets/ticket-N.md and the black-box tests
+# eval/bugs/tests/ticket_N/ (N = `ticket`). Tickets 1 and 2 use the real
+# ticket files in tickets/ and tests/tickets/.
 
 bugs:
   - id: ticket-1
@@ -45,3 +52,224 @@ bugs:
     expected_fix: >
       Assign the result: total = total.add(lineTotal). Alternatively, compute
       the total over all items in one loop starting from BigDecimal.ZERO.
+
+  - id: bug-03
+    ticket: 3
+    patch: bug-03.patch
+    category: validation
+    symptom: "POST /orders with quantity 0 or -1 returns 201 (negative total) instead of 400"
+    file: src/main/java/com/shopflow/orders/order/dto/CreateOrderRequest.java
+    line: 10
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java
+        line: 12
+    cause: >
+      CreateOrderRequest.items has no @Valid, so Bean Validation does not
+      cascade into the list elements. The @NotNull and @Min(1) constraints on
+      OrderItemRequest are never checked; quantity 0 or -1 reaches the service.
+    expected_fix: >
+      Put @Valid back on CreateOrderRequest.items (next to @NotEmpty).
+
+  - id: bug-04
+    ticket: 4
+    patch: bug-04.patch
+    category: null-handling
+    symptom: "POST /orders with an item without quantity returns 500 instead of 400"
+    file: src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java
+    line: 12
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/order/OrderService.java
+        line: 44
+    cause: >
+      OrderItemRequest.quantity lost @NotNull; @Min(1) treats null as valid.
+      OrderService.create passes the null Integer to BigDecimal.valueOf(long),
+      auto-unboxing throws NullPointerException, the global handler gives 500.
+    expected_fix: >
+      Add @NotNull back to OrderItemRequest.quantity.
+
+  - id: bug-05
+    ticket: 5
+    patch: bug-05.patch
+    category: null-handling
+    symptom: "GET /orders/{id} for a missing order returns 200 with an empty body instead of 404"
+    file: src/main/java/com/shopflow/orders/order/OrderService.java
+    line: 68
+    related_locations: []
+    cause: >
+      OrderService.getById maps the Optional and ends with orElse(null), so a
+      missing order becomes a null response. Spring writes null as an empty
+      200 response; OrderNotFoundException (404) is never thrown.
+    expected_fix: >
+      Use orElseThrow(() -> new OrderNotFoundException(id)) instead of orElse(null).
+
+  - id: bug-06
+    ticket: 6
+    patch: bug-06.patch
+    category: wrong-status-code
+    symptom: "POST /orders returns 200 instead of 201 for a created order"
+    file: src/main/java/com/shopflow/orders/order/OrderController.java
+    line: 25
+    related_locations: []
+    cause: >
+      OrderController.create has no @ResponseStatus(HttpStatus.CREATED), so
+      Spring uses the default 200 OK.
+    expected_fix: >
+      Add @ResponseStatus(HttpStatus.CREATED) to the create method (or return
+      ResponseEntity.status(CREATED)).
+
+  - id: bug-07
+    ticket: 7
+    patch: bug-07.patch
+    category: wrong-status-code
+    symptom: "POST /orders with an unknown productId returns 404 instead of 400"
+    file: src/main/java/com/shopflow/orders/order/OrderService.java
+    line: 82
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/common/GlobalExceptionHandler.java
+        line: 27
+    cause: >
+      OrderService.findProduct throws ProductNotFoundException, which the
+      global handler maps to 404 (it is meant for GET /products/{id}). For an
+      order, an unknown product is an invalid request: CONTRACT.md says 400.
+    expected_fix: >
+      Throw InvalidOrderException in findProduct (mapped to 400).
+
+  - id: bug-08
+    ticket: 8
+    patch: bug-08.patch
+    category: error-handling
+    symptom: "GET /orders/abc returns 500 instead of 400"
+    file: src/main/java/com/shopflow/orders/order/OrderController.java
+    line: 35
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/order/OrderController.java
+        line: 34
+    cause: >
+      OrderController.getById takes the id as String and calls Long.parseLong
+      itself. NumberFormatException is not handled, so the catch-all handler
+      returns 500. With a Long path variable Spring would throw
+      MethodArgumentTypeMismatchException, which is already mapped to 400.
+    expected_fix: >
+      Declare the path variable as Long and pass it on (or handle
+      NumberFormatException as 400).
+
+  - id: bug-09
+    ticket: 9
+    patch: bug-09.patch
+    category: business-logic
+    symptom: "POST /orders with two different products of the same currency returns 400 'same currency'"
+    file: src/main/java/com/shopflow/orders/order/OrderService.java
+    line: 50
+    related_locations: []
+    cause: >
+      The currency check compares strings with != (reference equality). The
+      currency of each product row is a different String object, so the check
+      fails for any second product that is not the same entity as the first.
+      The same product twice still passes, which hides the bug.
+    expected_fix: >
+      Compare with equals: !product.getCurrency().equals(order.getCurrency()).
+
+  - id: bug-10
+    ticket: 10
+    patch: bug-10.patch
+    category: business-logic
+    symptom: "POST /orders with KZT and USD products returns 201 instead of 400"
+    file: src/main/java/com/shopflow/orders/order/OrderService.java
+    line: 50
+    related_locations: []
+    cause: >
+      The currency check inside the loop compares firstProduct's currency with
+      the order currency, which was taken from firstProduct: always equal. The
+      current product is never checked, so mixed currencies pass.
+    expected_fix: >
+      Check the current item's product: product.getCurrency() instead of
+      firstProduct.getCurrency().
+
+  - id: bug-11
+    ticket: 11
+    patch: bug-11.patch
+    category: jpa-query
+    symptom: "GET /orders lists an order with N items N times"
+    file: src/main/java/com/shopflow/orders/order/OrderRepository.java
+    line: 10
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/order/OrderService.java
+        line: 73
+    cause: >
+      OrderRepository.findAllWithItems is a native SQL query that joins
+      orders with order_items. The join returns one row per order item, and
+      Hibernate maps every row to the same Order (native queries are not
+      de-duplicated), so an order with N items is listed N times.
+    expected_fix: >
+      Use findAll(Sort.by("id")) again, or SELECT DISTINCT / no join in the query.
+
+  - id: bug-12
+    ticket: 12
+    patch: bug-12.patch
+    category: jpa-query
+    symptom: "GET /orders returns the newest order first instead of ascending id"
+    file: src/main/java/com/shopflow/orders/order/OrderService.java
+    line: 74
+    related_locations: []
+    cause: >
+      OrderService.getAll sorts with Sort.by(Sort.Direction.DESC, "id");
+      CONTRACT.md requires ascending id.
+    expected_fix: >
+      Sort.by("id") (ascending).
+
+  - id: bug-13
+    ticket: 13
+    patch: bug-13.patch
+    category: transaction
+    symptom: "POST /orders with [valid item, unknown product] returns 400, but a partial order appears in GET /orders"
+    file: src/main/java/com/shopflow/orders/common/InvalidOrderException.java
+    line: 3
+    related_locations:
+      - file: src/main/java/com/shopflow/orders/order/OrderService.java
+        line: 47
+      - file: src/main/java/com/shopflow/orders/order/OrderService.java
+        line: 33
+    cause: >
+      InvalidOrderException extends Exception (checked). Spring's
+      @Transactional rolls back only on unchecked exceptions by default, so
+      when the second item is invalid the transaction commits. OrderService
+      saves the order with its first item before the loop, so this partial
+      order is persisted although the client got 400.
+    expected_fix: >
+      Make InvalidOrderException extend RuntimeException again (or
+      @Transactional(rollbackFor = InvalidOrderException.class)); saving after
+      all checks also avoids the partial write.
+
+  - id: bug-14
+    ticket: 14
+    patch: bug-14.patch
+    category: config
+    symptom: "every POST /orders returns 400, order responses have snake_case fields"
+    file: src/main/resources/application.yml
+    line: 8
+    related_locations: []
+    cause: >
+      application.yml sets spring.jackson.property-naming-strategy: SNAKE_CASE.
+      Request field productId is now expected as product_id, so productId is
+      ignored, stays null and fails @NotNull (400). Responses use created_at,
+      unit_price, ... One-word fields (GET /products) look unchanged.
+    expected_fix: >
+      Remove the property-naming-strategy setting (default camelCase).
+
+  - id: bug-15
+    ticket: 15
+    patch: bug-15.patch
+    category: config
+    symptom: "service does not start; all requests fail with connection refused"
+    file: src/main/resources/application.yml
+    line: 20
+    related_locations:
+      - file: src/main/resources/application.yml
+        line: 16
+    cause: >
+      spring.flyway.locations points to classpath:db/migrations, but the
+      scripts are in db/migration. Flyway finds no migrations (only a
+      warning), the tables are not created, and Hibernate schema validation
+      (ddl-auto: validate) fails at startup with a missing table.
+    expected_fix: >
+      Remove the locations setting (default classpath:db/migration) or fix the path.

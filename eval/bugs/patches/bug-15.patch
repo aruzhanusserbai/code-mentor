@@ -1,0 +1,12 @@
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+index 110a757..4703695 100644
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -17,6 +17,7 @@ spring:
+     open-in-view: false
+   flyway:
+     enabled: true
++    locations: classpath:db/migrations
+ 
+ management:
+   endpoints:

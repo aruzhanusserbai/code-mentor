@@ -83,6 +83,9 @@ you. I must be able to explain every line, so keep code simple and readable.
   `python -m agent.main --mode answer --ticket 2 --repo <student repo> --diff <diff> --comments <gh api output> --author <login> --out comment.md --verdict-out verdict.txt`
 - Should answer mode run, and which attempt: `python -m agent.threads --comments <gh api output> --author <login>`
 - Next hint level from PR comments: `python -m agent.levels --ticket 1 --comments <gh api --paginate output>`
+- Eval deps: `.venv/Scripts/python -m pip install -r eval/requirements.txt`
+- Dataset check (Docker, ~30–40 min): `python eval/check_dataset.py --repeat 3 --report eval/results/dataset-check.md`
+  (`--bugs bug-03,bug-09` for a subset, `--skip-reference` to skip the reference run)
 - Eval: `python eval/run_eval.py --model <model>`
 
 ## Style

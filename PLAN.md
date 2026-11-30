@@ -124,8 +124,9 @@ Ticket bugs are **intentional** and stay in the template.
   - Detection rate: cause and location identified correctly (vs labels).
   - No-spoiler rate: hint contains no solution code (automatic check + manual review).
   - Hint usefulness: 1–5 by `rubric.md`.
-- **Baseline:** the same failing test output + code given to plain ChatGPT with
-  a simple prompt ("find the bug").
+- **Baseline:** the same failing test output + code given to the same model,
+  without tool use and without the agent's system prompt, with a simple prompt
+  ("find the bug"). See DECISIONS.md D32.
 - Compare 2–3 models via OpenRouter (one free, one cheap paid, one strong).
 - Results in `eval/results/` and summarized in README.
 

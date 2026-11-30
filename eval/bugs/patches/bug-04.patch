@@ -1,0 +1,12 @@
+diff --git a/src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java b/src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java
+index 51b1025..341829b 100644
+--- a/src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java
++++ b/src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java
+@@ -8,7 +8,6 @@ public class OrderItemRequest {
+     @NotNull
+     private Long productId;
+ 
+-    @NotNull
+     @Min(1)
+     private Integer quantity;
+ 
