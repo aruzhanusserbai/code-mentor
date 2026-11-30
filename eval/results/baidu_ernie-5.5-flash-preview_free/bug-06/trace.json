@@ -1,0 +1,41 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 3,
+  "hit_limit": false,
+  "error": null,
+  "hint_status": "ok",
+  "hint_check": [],
+  "tool_calls": [
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderController.java\"}",
+      "result_chars": 1414
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 83,
+      "reasoning_tokens": 63,
+      "tool_calls": 1
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 35,
+      "reasoning_tokens": 0,
+      "tool_calls": 1
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 373,
+      "reasoning_tokens": 0,
+      "tool_calls": 1
+    }
+  ]
+}

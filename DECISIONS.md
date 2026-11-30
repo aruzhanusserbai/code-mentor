@@ -759,3 +759,20 @@ query mistake, which is the category this bug covers.
 **Alternatives.** Keep HQL and return a projection (tuples) instead of
 entities: more code and less realistic. Choose a different JPA bug: would
 lose a well-known bug pattern that juniors meet in older code.
+
+## D35 — Eval: levels 1 and 3 are scored from one agent run (30 Nov 2026)
+
+**What.** `eval/run_eval.py` runs the agent once per bug with `--level 1` and
+`--full-answer-out`. The level 1 hint goes the same way as in CI (check and,
+if needed, regeneration). The level 3 hint is checked raw with
+`agent/checks.py`, without regeneration.
+
+**Why.** One run gives the diagnosis and all three hints, so a second run per
+level would only repeat the investigation. This halves the model requests,
+which matters with the free tier limit (about 50 requests a day). The raw
+level 3 check is stricter than production: it measures how often the model
+itself writes a spoiler, before the regeneration safety net.
+
+**Alternatives.** Two runs per bug (`--level 1` and `--level 3`): each level
+gets its own regeneration, but twice the requests, and the two runs may reach
+different diagnoses, so the levels would not describe the same answer.

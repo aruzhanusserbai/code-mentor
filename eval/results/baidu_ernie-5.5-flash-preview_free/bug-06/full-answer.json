@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "diagnosis": "In src/main/java/com/shopflow/orders/order/OrderController.java, the create() method (lines 25-28) is a POST mapping that returns OrderResponse without declaring a 201 status, so Spring MVC answers 200 OK for the successful POST /orders. The test asserts 201 and gets 200 with a correct body. The fix is to make the create endpoint respond with 201 Created (e.g., via the appropriate response-status mechanism on the handler), not to change the service or DTO.",
+    "hint_1": "The order is created correctly and the response body looks right, but the HTTP status on that create request is 200 instead of the 201 the partner expects. Look at the web layer that handles the incoming create request and how it declares its success status. What does that handler currently promise to return?",
+    "hint_2": "Open src/main/java/com/shopflow/orders/order/OrderController.java and look at the create method that handles the POST to /orders. It returns the order payload normally, so the service and data are fine; the response simply goes out with the default success status. Notice that nothing on that handler tells the framework a different status is wanted for a newly created resource.",
+    "hint_3": "A POST that creates a resource should answer with 201 Created, while the framework defaults a plain handler return to 200 OK. The controller layer is the right place to express this, because the service should stay free of HTTP concerns. Think about how a Spring MVC handler can advertise a specific success status for its response, and apply that idea only to the create endpoint so the body stays the same and the status becomes 201."
+  },
+  "level": 1,
+  "published_hint": "The order is created correctly and the response body looks right, but the HTTP status on that create request is 200 instead of the 201 the partner expects. Look at the web layer that handles the incoming create request and how it declares its success status. What does that handler currently promise to return?",
+  "hint_status": "ok"
+}

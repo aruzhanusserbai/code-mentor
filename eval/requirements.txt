@@ -1,2 +1,3 @@
 -r ../tests/requirements.txt
+-r ../agent/requirements.txt
 pyyaml==6.0.3

@@ -86,7 +86,12 @@ you. I must be able to explain every line, so keep code simple and readable.
 - Eval deps: `.venv/Scripts/python -m pip install -r eval/requirements.txt`
 - Dataset check (Docker, ~30–40 min): `python eval/check_dataset.py --repeat 3 --report eval/results/dataset-check.md`
   (`--bugs bug-03,bug-09` for a subset, `--skip-reference` to skip the reference run)
-- Eval: `python eval/run_eval.py --model <model>`
+- Eval, agent (Docker; 1–14 model requests per bug; continues where it stopped, `--force` reruns):
+  `python eval/run_eval.py --model <model> [--bugs bug-06,bug-09]`
+- Eval, baseline (1 request per bug, reuses the agent run's inputs, no Docker):
+  `python eval/run_eval.py --model <model> --bugs <ids> --baseline`
+- Eval summaries only (after filling `manual-scores.csv` by `eval/rubric.md`): `python eval/run_eval.py --model <model> --summary-only`
+- Eval unit tests (no network, no Docker): `pytest eval/tests -v`
 
 ## Style
 
