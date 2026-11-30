@@ -117,3 +117,58 @@ def test_manual_scores_are_added_to_the_summary(tmp_path: Path) -> None:
     assert "- cause correct: 1/1" in lines
     assert "- spoiler at level 1: 0/1, level 3: 1/1" in lines
     assert "- usefulness level 3: mean 5.0 of 5" in lines
+
+
+PER_MINUTE_ERROR = "RateLimitError: Error code: 429 - {'provider_error_code': 'tpm_rate_limit_exceeded'}"
+DAILY_ERROR = "RateLimitError: Error code: 429 - {'limit_source': 'openrouter_free_tier_daily'}"
+
+
+def test_rate_limit_kind_reads_the_error_metadata() -> None:
+    assert run_eval.rate_limit_kind(PER_MINUTE_ERROR) == "per_minute"
+    assert run_eval.rate_limit_kind(DAILY_ERROR) == "daily"
+    assert run_eval.rate_limit_kind("RateLimitError: 429") == "unknown"
+
+
+def scripted_runs(results: list[dict]):
+    calls = []
+
+    def run_once() -> dict:
+        calls.append(1)
+        return results[len(calls) - 1]
+
+    return run_once, calls
+
+
+def test_per_minute_limit_waits_and_retries() -> None:
+    limited = {"status": "rate_limited", "rate_limit": "per_minute"}
+    run_once, calls = scripted_runs([limited, limited, {"status": "answered"}])
+    waits: list[float] = []
+
+    result = run_eval.run_with_retries(run_once, sleep=waits.append)
+
+    assert result == {"status": "answered"}
+    assert len(calls) == 3
+    assert waits == [run_eval.PER_MINUTE_WAIT_SECONDS] * 2
+
+
+def test_daily_limit_is_not_retried() -> None:
+    daily = {"status": "rate_limited", "rate_limit": "daily"}
+    run_once, calls = scripted_runs([daily])
+    waits: list[float] = []
+
+    result = run_eval.run_with_retries(run_once, sleep=waits.append)
+
+    assert result == daily
+    assert len(calls) == 1 and waits == []
+
+
+def test_retries_stop_after_the_limit() -> None:
+    limited = {"status": "rate_limited", "rate_limit": "per_minute"}
+    run_once, calls = scripted_runs([limited] * (run_eval.PER_MINUTE_RETRIES + 1))
+    waits: list[float] = []
+
+    result = run_eval.run_with_retries(run_once, sleep=waits.append)
+
+    assert result == limited
+    assert len(calls) == run_eval.PER_MINUTE_RETRIES + 1
+    assert len(waits) == run_eval.PER_MINUTE_RETRIES

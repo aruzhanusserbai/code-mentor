@@ -41,6 +41,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import Callable
 
 from dataset import (ROOT, Bug, build_variant, load_bugs, run_tests, service_logs, start_service,
                      stop_service)
@@ -53,7 +54,11 @@ from agent.config import load_dotenv, load_settings  # noqa: E402
 from agent.llm import OpenRouterClient  # noqa: E402
 
 RESULTS_DIR = ROOT / "eval" / "results"
-MANUAL_COLUMNS = ["bug", "cause_correct", "spoiler_1", "spoiler_3", "useful_1", "useful_3", "notes"]
+# Per-minute limits of the free model's provider pass after a few minutes (seen
+# in the ERNIE run of 30 Nov 2026: 3 minutes were enough every time).
+PER_MINUTE_WAIT_SECONDS = 180
+PER_MINUTE_RETRIES = 3
+MANUAL_COLUMNS =["bug", "cause_correct", "spoiler_1", "spoiler_3", "useful_1", "useful_3", "notes"]
 AGENT_TIMEOUT_SECONDS = 15 * 60
 PUBLISHED_LEVEL = 1
 SCORED_LEVELS = [1, 3]
@@ -112,6 +117,7 @@ def run_agent(bug: Bug, model: str, variant: Path, out_dir: Path) -> dict:
     full_answer_file = out_dir / "full-answer.json"
     if exit_code != 0 or not full_answer_file.is_file():
         result["status"] = "rate_limited" if "RateLimitError" in stderr else "agent_failed"
+        result["rate_limit"] = rate_limit_kind(stderr) if result["status"] == "rate_limited" else None
         return result
     result["status"] = "answered"
     result.update(score(bug, json.loads(full_answer_file.read_text(encoding="utf-8"))))
@@ -171,6 +177,7 @@ def run_baseline_bug(bug: Bug, model: str, llm: OpenRouterClient, model_dir: Pat
     except Exception as error:  # API errors, rate limits
         name = type(error).__name__
         result["status"] = "rate_limited" if name == "RateLimitError" else "baseline_failed"
+        result["rate_limit"] = rate_limit_kind(str(error)) if result["status"] == "rate_limited" else None
         result["error"] = f"{name}: {error}"
         return result
     text = reply.content or ""
@@ -329,6 +336,35 @@ def main() -> int:
     return 0
 
 
+def rate_limit_kind(error_text: str) -> str:
+    """Which limit a 429 hit, from the OpenRouter error metadata.
+
+    per_minute: the provider's shared tokens-per-minute pool, gone after a few minutes.
+    daily: the OpenRouter free tier daily limit, gone the next day (00:00 UTC).
+    """
+    if "tpm_rate_limit_exceeded" in error_text:
+        return "per_minute"
+    if "free_tier_daily" in error_text:
+        return "daily"
+    return "unknown"
+
+
+def run_with_retries(run_once: Callable[[], dict], sleep: Callable[[float], None] = time.sleep) -> dict:
+    """Run one bug; after a per-minute rate limit wait and try again (at most PER_MINUTE_RETRIES times).
+
+    Any other rate limit (daily, unknown) is returned at once: waiting minutes would not help.
+    """
+    for attempt in range(PER_MINUTE_RETRIES + 1):
+        result = run_once()
+        if result.get("status") != "rate_limited" or result.get("rate_limit") != "per_minute":
+            return result
+        if attempt < PER_MINUTE_RETRIES:
+            print(f"  per-minute rate limit: waiting {PER_MINUTE_WAIT_SECONDS}s "
+                  f"(retry {attempt + 1} of {PER_MINUTE_RETRIES})", flush=True)
+            sleep(PER_MINUTE_WAIT_SECONDS)
+    return result
+
+
 def run_all(bugs: list[Bug], args: argparse.Namespace, model_dir: Path) -> None:
     llm = None
     if args.baseline:
@@ -341,16 +377,19 @@ def run_all(bugs: list[Bug], args: argparse.Namespace, model_dir: Path) -> None:
                 print(f"== {bug.id}: already done, skipped (--force to run again)")
                 continue
             print(f"== {bug.id} ({bug.category}){' baseline' if args.baseline else ''}", flush=True)
-            if args.baseline:
-                result = run_baseline_bug(bug, args.model, llm, model_dir, Path(tmp))
-            else:
-                result = run_bug(bug, args.model, out_dir, Path(tmp))
+
+            def run_once() -> dict:
+                if args.baseline:
+                    return run_baseline_bug(bug, args.model, llm, model_dir, Path(tmp))
+                return run_bug(bug, args.model, out_dir, Path(tmp))
+
+            result = run_with_retries(run_once)
             if result.get("status") == "no_agent_run":
                 print("  skipped: run the agent on this bug first (the baseline reuses its inputs)")
                 continue
             if result.get("status") == "rate_limited":
                 # Not a result: nothing is saved, so the next run tries this bug again.
-                print("  rate limited: stopping, run again later to continue")
+                print(f"  rate limited ({result.get('rate_limit')}): stopping, run again later to continue")
                 return
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
