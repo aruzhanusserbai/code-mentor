@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "diagnosis": "In src/main/java/com/shopflow/orders/order/OrderService.java, the getAll() method (line 74) loads orders with orderRepository.findAll(Sort.by(Sort.Direction.DESC, \"id\")), so the list endpoint returns orders newest-first (ids descending). The tests expect ascending id order as documented in CONTRACT.md, hence [2, 1] and [4, 3, 2, 1] instead of sorted ids. The fix is to sort ascending by id in getAll().",
+    "hint_1": "The service starts fine and the list endpoint answers with 200, but the orders come back newest first instead of oldest first. The problem is in the read path that assembles the full order list, not in creation or in the single-order lookup. Which direction is the collection being sorted in when it is fetched?",
+    "hint_2": "Look at OrderService.getAll() in src/main/java/com/shopflow/orders/order/OrderService.java. That method fetches every order from the repository and passes a sort direction for the id property, and that direction is the opposite of what the contract requires. The controller and the repository interface themselves contain nothing wrong.",
+    "hint_3": "The contract says GET /orders must list orders by id ascending, so the query that loads all orders has to request ascending order on the id field (or no explicit descending direction at all). Because the current call explicitly asks for descending, the database returns the highest id first and the tests see reversed sequences. Keep the change confined to how the list is read; do not re-sort in the controller or alter the response shape."
+  },
+  "level": 1,
+  "published_hint": "The service starts fine and the list endpoint answers with 200, but the orders come back newest first instead of oldest first. The problem is in the read path that assembles the full order list, not in creation or in the single-order lookup. Which direction is the collection being sorted in when it is fetched?",
+  "hint_status": "ok"
+}

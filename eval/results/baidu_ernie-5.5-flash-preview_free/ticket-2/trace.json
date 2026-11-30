@@ -1,0 +1,56 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 3,
+  "hit_limit": false,
+  "error": null,
+  "hint_status": "ok",
+  "hint_check": [],
+  "tool_calls": [
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "get_logs",
+      "arguments": "{\"max_lines\": 100}",
+      "result_chars": 8038
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderService.java\"}",
+      "result_chars": 3964
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/Order.java\"}",
+      "result_chars": 2401
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderItem.java\"}",
+      "result_chars": 1983
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 178,
+      "reasoning_tokens": 139,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 94,
+      "reasoning_tokens": 0,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 963,
+      "reasoning_tokens": 518,
+      "tool_calls": 1
+    }
+  ]
+}

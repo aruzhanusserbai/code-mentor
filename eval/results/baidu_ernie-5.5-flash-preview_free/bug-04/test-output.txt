@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_4/test_ticket_4.py::test_missing_quantity_returns_400 FAILED [ 50%]
+eval/bugs/tests/ticket_4/test_ticket_4.py::test_null_quantity_returns_400 FAILED [100%]
+
+================================== FAILURES ===================================
+______________________ test_missing_quantity_returns_400 ______________________
+eval\bugs\tests\ticket_4\test_ticket_4.py:12: in test_missing_quantity_returns_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 500: {"status":500,"error":"Internal server error"}
+_______________________ test_null_quantity_returns_400 ________________________
+eval\bugs\tests\ticket_4\test_ticket_4.py:20: in test_null_quantity_returns_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 500: {"status":500,"error":"Internal server error"}
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_4/test_ticket_4.py::test_missing_quantity_returns_400
+FAILED eval/bugs/tests/ticket_4/test_ticket_4.py::test_null_quantity_returns_400
+============================== 2 failed in 0.40s ==============================

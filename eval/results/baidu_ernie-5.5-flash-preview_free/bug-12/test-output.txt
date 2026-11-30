@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_12/test_ticket_12.py::test_orders_are_listed_by_ascending_id FAILED [ 50%]
+eval/bugs/tests/ticket_12/test_ticket_12.py::test_newer_order_comes_after_older_one FAILED [100%]
+
+================================== FAILURES ===================================
+___________________ test_orders_are_listed_by_ascending_id ____________________
+eval\bugs\tests\ticket_12\test_ticket_12.py:13: in test_orders_are_listed_by_ascending_id
+    assert ids == sorted(ids), f"expected ids in ascending order, got {ids}"
+E   AssertionError: expected ids in ascending order, got [2, 1]
+E   assert [2, 1] == [1, 2]
+E     
+E     At index 0 diff: 2 != 1
+E     
+E     Full diff:
+E       [
+E     +     2,
+E           1,
+E     -     2,
+E       ]
+___________________ test_newer_order_comes_after_older_one ____________________
+eval\bugs\tests\ticket_12\test_ticket_12.py:23: in test_newer_order_comes_after_older_one
+    assert ids.index(older["id"]) < ids.index(newer["id"]), f"got ids {ids}"
+E   AssertionError: got ids [4, 3, 2, 1]
+E   assert 1 < 0
+E    +  where 1 = <built-in method index of list object at 0x0000023EA50EE3C0>(3)
+E    +    where <built-in method index of list object at 0x0000023EA50EE3C0> = [4, 3, 2, 1].index
+E    +  and   0 = <built-in method index of list object at 0x0000023EA50EE3C0>(4)
+E    +    where <built-in method index of list object at 0x0000023EA50EE3C0> = [4, 3, 2, 1].index
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_12/test_ticket_12.py::test_orders_are_listed_by_ascending_id
+FAILED eval/bugs/tests/ticket_12/test_ticket_12.py::test_newer_order_comes_after_older_one
+============================== 2 failed in 0.60s ==============================

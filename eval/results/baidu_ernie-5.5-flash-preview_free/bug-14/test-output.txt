@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_14/test_ticket_14.py::test_valid_order_is_created FAILED [ 50%]
+eval/bugs/tests/ticket_14/test_ticket_14.py::test_order_fields_match_the_contract FAILED [100%]
+
+================================== FAILURES ===================================
+_________________________ test_valid_order_is_created _________________________
+eval\bugs\tests\ticket_14\test_ticket_14.py:9: in test_valid_order_is_created
+    order = create_order(base_url, [item(first, 2), item(second)])
+eval\bugs\tests\shop.py:52: in create_order
+    assert response.status_code == 201, f"expected 201, got {response.status_code}: {response.text}"
+E   AssertionError: expected 201, got 400: {"status":400,"error":"items[1].productId: must not be null; items[0].productId: must not be null"}
+____________________ test_order_fields_match_the_contract _____________________
+eval\bugs\tests\ticket_14\test_ticket_14.py:17: in test_order_fields_match_the_contract
+    order = create_order(base_url, [item(product)])
+eval\bugs\tests\shop.py:52: in create_order
+    assert response.status_code == 201, f"expected 201, got {response.status_code}: {response.text}"
+E   AssertionError: expected 201, got 400: {"status":400,"error":"items[0].productId: must not be null"}
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_14/test_ticket_14.py::test_valid_order_is_created
+FAILED eval/bugs/tests/ticket_14/test_ticket_14.py::test_order_fields_match_the_contract
+============================== 2 failed in 0.47s ==============================

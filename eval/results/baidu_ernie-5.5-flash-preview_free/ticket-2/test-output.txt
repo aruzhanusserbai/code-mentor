@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/tickets/ticket_2/test_ticket_2.py::test_total_of_two_different_products FAILED [ 20%]
+tests/tickets/ticket_2/test_ticket_2.py::test_total_of_three_items_with_different_quantities FAILED [ 40%]
+tests/tickets/ticket_2/test_ticket_2.py::test_same_product_in_two_lines_is_counted_twice FAILED [ 60%]
+tests/tickets/ticket_2/test_ticket_2.py::test_saved_order_has_the_same_total FAILED [ 80%]
+tests/tickets/ticket_2/test_ticket_2.py::test_single_item_order_is_still_correct PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_total_of_two_different_products _____________________
+tests\tickets\ticket_2\test_ticket_2.py:51: in test_total_of_two_different_products
+    assert_total(order, lines)
+tests\tickets\ticket_2\test_ticket_2.py:39: in assert_total
+    assert order["total"] == expected, (
+E   AssertionError: expected total 72500.00 (sum of unitPrice * quantity over 2 items), got 64000.00
+E   assert Decimal('64000.00') == Decimal('72500.00')
+_____________ test_total_of_three_items_with_different_quantities _____________
+tests\tickets\ticket_2\test_ticket_2.py:60: in test_total_of_three_items_with_different_quantities
+    assert_total(order, lines)
+tests\tickets\ticket_2\test_ticket_2.py:39: in assert_total
+    assert order["total"] == expected, (
+E   AssertionError: expected total 83480.00 (sum of unitPrice * quantity over 3 items), got 32000.00
+E   assert Decimal('32000.00') == Decimal('83480.00')
+_______________ test_same_product_in_two_lines_is_counted_twice _______________
+tests\tickets\ticket_2\test_ticket_2.py:69: in test_same_product_in_two_lines_is_counted_twice
+    assert_total(order, lines)
+tests\tickets\ticket_2\test_ticket_2.py:39: in assert_total
+    assert order["total"] == expected, (
+E   AssertionError: expected total 96000.00 (sum of unitPrice * quantity over 2 items), got 32000.00
+E   assert Decimal('32000.00') == Decimal('96000.00')
+_____________________ test_saved_order_has_the_same_total _____________________
+tests\tickets\ticket_2\test_ticket_2.py:80: in test_saved_order_has_the_same_total
+    assert_total(get_json(response), lines)
+tests\tickets\ticket_2\test_ticket_2.py:39: in assert_total
+    assert order["total"] == expected, (
+E   AssertionError: expected total 40500.00 (sum of unitPrice * quantity over 2 items), got 32000.00
+E   assert Decimal('32000.00') == Decimal('40500.00')
+=========================== short test summary info ===========================
+FAILED tests/tickets/ticket_2/test_ticket_2.py::test_total_of_two_different_products
+FAILED tests/tickets/ticket_2/test_ticket_2.py::test_total_of_three_items_with_different_quantities
+FAILED tests/tickets/ticket_2/test_ticket_2.py::test_same_product_in_two_lines_is_counted_twice
+FAILED tests/tickets/ticket_2/test_ticket_2.py::test_saved_order_has_the_same_total
+========================= 4 failed, 1 passed in 0.65s =========================

@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+eval/bugs/tests/ticket_13/test_ticket_13.py::test_rejected_order_is_not_saved FAILED [100%]
+
+================================== FAILURES ===================================
+______________________ test_rejected_order_is_not_saved _______________________
+eval\bugs\tests\ticket_13\test_ticket_13.py:17: in test_rejected_order_is_not_saved
+    assert not new_orders, f"the rejected order was saved anyway: {new_orders}"
+E   AssertionError: the rejected order was saved anyway: [{'id': 1, 'status': 'CREATED', 'currency': 'KZT', 'total': Decimal('32000.00'), 'createdAt': '2026-11-30T16:19:00.325774Z', 'items': [{'productId': 1, 'productName': 'Mechanical keyboard', 'quantity': 1, 'unitPrice': Decimal('32000.00')}]}]
+E   assert not [{'createdAt': '2026-11-30T16:19:00.325774Z', 'currency': 'KZT', 'id': 1, 'items': [{'productId': 1, 'productName': 'Mechanical keyboard', 'quantity': 1, 'unitPrice': Decimal('32000.00')}], ...}]
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_13/test_ticket_13.py::test_rejected_order_is_not_saved
+============================== 1 failed in 0.45s ==============================

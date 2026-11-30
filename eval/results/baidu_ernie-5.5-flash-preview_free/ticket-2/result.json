@@ -1,0 +1,21 @@
+{
+  "bug": "ticket-2",
+  "ticket": 2,
+  "category": "business-logic",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "healthy": true,
+  "tests": "4 failed, 1 passed in 0.65s",
+  "agent_exit_code": 0,
+  "agent_seconds": 11,
+  "requests": 3,
+  "tool_calls": 5,
+  "hit_limit": false,
+  "published_hint_status": "ok",
+  "status": "answered",
+  "location_main": true,
+  "location_any": true,
+  "hint_1_ok": true,
+  "hint_1_reasons": [],
+  "hint_3_ok": true,
+  "hint_3_reasons": []
+}

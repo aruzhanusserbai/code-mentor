@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_11/test_ticket_11.py::test_order_with_several_items_is_listed_once FAILED [ 50%]
+eval/bugs/tests/ticket_11/test_ticket_11.py::test_order_ids_in_the_list_are_unique FAILED [100%]
+
+================================== FAILURES ===================================
+________________ test_order_with_several_items_is_listed_once _________________
+eval\bugs\tests\ticket_11\test_ticket_11.py:14: in test_order_with_several_items_is_listed_once
+    assert ids.count(created["id"]) == 1, f"order {created['id']} is listed {ids.count(created['id'])} times"
+E   AssertionError: order 1 is listed 2 times
+E   assert 2 == 1
+E    +  where 2 = <built-in method count of list object at 0x00000212E52B2FC0>(1)
+E    +    where <built-in method count of list object at 0x00000212E52B2FC0> = [1, 1].count
+____________________ test_order_ids_in_the_list_are_unique ____________________
+eval\bugs\tests\ticket_11\test_ticket_11.py:24: in test_order_ids_in_the_list_are_unique
+    assert not duplicates, f"orders listed more than once (id: times): {duplicates}"
+E   AssertionError: orders listed more than once (id: times): {1: 2, 2: 3}
+E   assert not {1: 2, 2: 3}
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_11/test_ticket_11.py::test_order_with_several_items_is_listed_once
+FAILED eval/bugs/tests/ticket_11/test_ticket_11.py::test_order_ids_in_the_list_are_unique
+============================== 2 failed in 0.48s ==============================

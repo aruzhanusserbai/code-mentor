@@ -1,0 +1,21 @@
+{
+  "bug": "bug-12",
+  "ticket": 12,
+  "category": "jpa-query",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "healthy": true,
+  "tests": "2 failed in 0.60s",
+  "agent_exit_code": 0,
+  "agent_seconds": 9,
+  "requests": 3,
+  "tool_calls": 6,
+  "hit_limit": false,
+  "published_hint_status": "ok",
+  "status": "answered",
+  "location_main": true,
+  "location_any": true,
+  "hint_1_ok": true,
+  "hint_1_reasons": [],
+  "hint_3_ok": true,
+  "hint_3_reasons": []
+}

@@ -1,0 +1,62 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 4,
+  "hit_limit": false,
+  "error": null,
+  "hint_status": "ok",
+  "hint_check": [],
+  "tool_calls": [
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/dto/CreateOrderRequest.java\"}",
+      "result_chars": 487
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java\"}",
+      "result_chars": 754
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderService.java\"}",
+      "result_chars": 3972
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderController.java\"}",
+      "result_chars": 1579
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 51,
+      "reasoning_tokens": 31,
+      "tool_calls": 1
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 100,
+      "reasoning_tokens": 0,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 35,
+      "reasoning_tokens": 0,
+      "tool_calls": 1
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 628,
+      "reasoning_tokens": 114,
+      "tool_calls": 1
+    }
+  ]
+}

@@ -6,9 +6,22 @@ No-spoiler = agent/checks.py passes on the raw hint of that level.
 
 | Bug | Category | Status | Location (main / any) | Hint 1 ok | Hint 3 ok | Requests | Tool calls |
 |---|---|---|---|---|---|---|---|
+| bug-03 | validation | answered | yes / yes | yes | yes | 4 | 5 |
+| bug-04 | null-handling | answered | yes / yes | yes | yes | 4 | 7 |
+| bug-05 | null-handling | answered | yes / yes | yes | yes | 4 | 5 |
 | bug-06 | wrong-status-code | answered | yes / yes | yes | yes | 3 | 2 |
+| bug-07 | wrong-status-code | answered | yes / yes | yes | yes | 4 | 7 |
+| bug-08 | error-handling | answered | yes / yes | yes | yes | 3 | 4 |
+| bug-09 | business-logic | answered | yes / yes | yes | yes | 7 | 7 |
+| bug-10 | business-logic | answered | yes / yes | yes | yes | 4 | 4 |
+| bug-11 | jpa-query | answered | yes / yes | yes | yes | 3 | 5 |
+| bug-12 | jpa-query | answered | yes / yes | yes | yes | 3 | 6 |
+| bug-13 | transaction | answered | yes / yes | yes | yes | 4 | 6 |
+| bug-14 | config | answered | yes / yes | yes | yes | 5 | 9 |
+| ticket-1 | validation | answered | yes / yes | yes | yes | 3 | 6 |
+| ticket-2 | business-logic | answered | yes / yes | yes | yes | 3 | 5 |
 
-Answered: 1 of 1.
-Location (main file): 1/1.
-Location (main or related file): 1/1.
-No-spoiler, level 1: 1/1. Level 3: 1/1.
+Answered: 14 of 14.
+Location (main file): 14/14.
+Location (main or related file): 14/14.
+No-spoiler, level 1: 14/14. Level 3: 14/14.

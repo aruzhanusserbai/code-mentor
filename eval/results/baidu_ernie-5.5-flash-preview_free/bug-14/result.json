@@ -1,0 +1,21 @@
+{
+  "bug": "bug-14",
+  "ticket": 14,
+  "category": "config",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "healthy": true,
+  "tests": "2 failed in 0.47s",
+  "agent_exit_code": 0,
+  "agent_seconds": 16,
+  "requests": 5,
+  "tool_calls": 9,
+  "hit_limit": false,
+  "published_hint_status": "ok",
+  "status": "answered",
+  "location_main": true,
+  "location_any": true,
+  "hint_1_ok": true,
+  "hint_1_reasons": [],
+  "hint_3_ok": true,
+  "hint_3_reasons": []
+}

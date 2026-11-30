@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "diagnosis": "In src/main/java/com/shopflow/orders/order/OrderService.java, the create method sets the order currency from the first product (line 42) and then, inside the loop over the remaining items (line 50), checks whether firstProduct.getCurrency() equals order.getCurrency(). Those two values are always the same, so the mismatch check never fires and the current product's currency is never compared. Mixed-currency orders are therefore saved and returned with 201 instead of being rejected. The InvalidOrderException thrown on line 51 is already mapped by GlobalExceptionHandler to 400 with the standard error body, so comparing the current product's currency with the order/first-product currency and throwing that exception on a mismatch gives the expected behavior while single-currency orders still return 201.",
+    "hint_1": "The service accepts an order containing products in two different currencies and returns 201, simply adding the amounts together. Look at the order creation flow, where the order currency is chosen and each additional item is checked. Which two currencies does that check actually compare?",
+    "hint_2": "In OrderService.java, the create method loops over the remaining items and contains a currency check that throws InvalidOrderException. The comparison there uses the order's currency, which was just copied from the first product, so it can never detect a mismatch with the current item's product; the order is saved and 201 is returned.",
+    "hint_3": "Every item's product currency must be compared with the currency established for the order from the first item, and any mismatch must be rejected in the service before the order is saved. The existing invalid-order exception is already handled as a 400 with the standard error body, so using it for a mismatch meets the acceptance criteria. Single-currency orders should still be created normally with 201."
+  },
+  "level": 1,
+  "published_hint": "The service accepts an order containing products in two different currencies and returns 201, simply adding the amounts together. Look at the order creation flow, where the order currency is chosen and each additional item is checked. Which two currencies does that check actually compare?",
+  "hint_status": "ok"
+}

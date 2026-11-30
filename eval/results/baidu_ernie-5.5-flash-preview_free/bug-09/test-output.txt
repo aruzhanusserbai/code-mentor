@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_9/test_ticket_9.py::test_two_products_with_the_same_currency_are_accepted FAILED [ 50%]
+eval/bugs/tests/ticket_9/test_ticket_9.py::test_three_products_with_the_same_currency_are_accepted FAILED [100%]
+
+================================== FAILURES ===================================
+____________ test_two_products_with_the_same_currency_are_accepted ____________
+eval\bugs\tests\ticket_9\test_ticket_9.py:9: in test_two_products_with_the_same_currency_are_accepted
+    order = create_order(base_url, [item(first), item(second)])
+eval\bugs\tests\shop.py:52: in create_order
+    assert response.status_code == 201, f"expected 201, got {response.status_code}: {response.text}"
+E   AssertionError: expected 201, got 400: {"status":400,"error":"All products in an order must have the same currency"}
+___________ test_three_products_with_the_same_currency_are_accepted ___________
+eval\bugs\tests\ticket_9\test_ticket_9.py:17: in test_three_products_with_the_same_currency_are_accepted
+    order = create_order(base_url, [item(first), item(second), item(third)])
+eval\bugs\tests\shop.py:52: in create_order
+    assert response.status_code == 201, f"expected 201, got {response.status_code}: {response.text}"
+E   AssertionError: expected 201, got 400: {"status":400,"error":"All products in an order must have the same currency"}
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_9/test_ticket_9.py::test_two_products_with_the_same_currency_are_accepted
+FAILED eval/bugs/tests/ticket_9/test_ticket_9.py::test_three_products_with_the_same_currency_are_accepted
+============================== 2 failed in 0.50s ==============================

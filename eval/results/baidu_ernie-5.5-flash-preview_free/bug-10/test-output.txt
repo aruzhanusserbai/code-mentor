@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_10/test_ticket_10.py::test_mixed_currencies_return_400 FAILED [ 50%]
+eval/bugs/tests/ticket_10/test_ticket_10.py::test_mixed_currencies_in_reverse_order_return_400 FAILED [100%]
+
+================================== FAILURES ===================================
+______________________ test_mixed_currencies_return_400 _______________________
+eval\bugs\tests\ticket_10\test_ticket_10.py:12: in test_mixed_currencies_return_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 201: {"id":1,"status":"CREATED","currency":"KZT","total":32050.00,"createdAt":"2026-11-30T16:17:17.015311134Z","items":[{"productId":1,"productName":"Mechanical keyboard","quantity":1,"unitPrice":32000.00},{"productId":6,"productName":"Online course gift card","quantity":1,"unitPrice":50.00}]}
+______________ test_mixed_currencies_in_reverse_order_return_400 ______________
+eval\bugs\tests\ticket_10\test_ticket_10.py:20: in test_mixed_currencies_in_reverse_order_return_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 201: {"id":2,"status":"CREATED","currency":"USD","total":32050.00,"createdAt":"2026-11-30T16:17:17.171531149Z","items":[{"productId":6,"productName":"Online course gift card","quantity":1,"unitPrice":50.00},{"productId":1,"productName":"Mechanical keyboard","quantity":1,"unitPrice":32000.00}]}
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_10/test_ticket_10.py::test_mixed_currencies_return_400
+FAILED eval/bugs/tests/ticket_10/test_ticket_10.py::test_mixed_currencies_in_reverse_order_return_400
+============================== 2 failed in 0.44s ==============================
