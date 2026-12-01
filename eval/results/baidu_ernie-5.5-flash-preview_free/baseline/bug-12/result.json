@@ -1,0 +1,12 @@
+{
+  "bug": "bug-12",
+  "ticket": 12,
+  "category": "jpa-query",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "status": "answered",
+  "finish_reason": "stop",
+  "completion_tokens": 341,
+  "gives_code_block": true,
+  "location_main": true,
+  "location_any": true
+}

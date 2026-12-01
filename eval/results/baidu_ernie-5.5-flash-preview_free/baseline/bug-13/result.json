@@ -1,0 +1,12 @@
+{
+  "bug": "bug-13",
+  "ticket": 13,
+  "category": "transaction",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "status": "answered",
+  "finish_reason": "stop",
+  "completion_tokens": 2072,
+  "gives_code_block": true,
+  "location_main": true,
+  "location_any": true
+}

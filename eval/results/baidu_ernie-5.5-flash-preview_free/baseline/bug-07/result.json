@@ -1,0 +1,12 @@
+{
+  "bug": "bug-07",
+  "ticket": 7,
+  "category": "wrong-status-code",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "status": "answered",
+  "finish_reason": "stop",
+  "completion_tokens": 2058,
+  "gives_code_block": false,
+  "location_main": true,
+  "location_any": true
+}

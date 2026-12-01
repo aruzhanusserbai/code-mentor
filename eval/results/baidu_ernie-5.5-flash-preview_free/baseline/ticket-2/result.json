@@ -1,0 +1,12 @@
+{
+  "bug": "ticket-2",
+  "ticket": 2,
+  "category": "business-logic",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "status": "answered",
+  "finish_reason": "stop",
+  "completion_tokens": 801,
+  "gives_code_block": true,
+  "location_main": true,
+  "location_any": true
+}
