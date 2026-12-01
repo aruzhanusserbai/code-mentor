@@ -1,0 +1,106 @@
+db-1   | The files belonging to this database system will be owned by user "postgres".
+app-1  | 
+app-1  |   .   ____          _            __ _ _
+db-1   | This user must also own the server process.
+app-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+db-1   | 
+db-1   | The database cluster will be initialized with locale "en_US.utf8".
+db-1   | The default database encoding has accordingly been set to "UTF8".
+db-1   | The default text search configuration will be set to "english".
+db-1   | 
+db-1   | Data page checksums are disabled.
+db-1   | 
+db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1   | creating subdirectories ... ok
+db-1   | selecting dynamic shared memory implementation ... posix
+db-1   | selecting default max_connections ... 100
+db-1   | selecting default shared_buffers ... 128MB
+db-1   | selecting default time zone ... Etc/UTC
+db-1   | creating configuration files ... ok
+db-1   | running bootstrap script ... ok
+db-1   | performing post-bootstrap initialization ... ok
+db-1   | syncing data to disk ... ok
+db-1   | 
+db-1   | 
+db-1   | Success. You can now start the database server using:
+db-1   | 
+db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1   | 
+db-1   | initdb: warning: enabling "trust" authentication for local connections
+db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1   | waiting for server to start....2026-12-01 12:59:21.377 UTC [48] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1   | 2026-12-01 12:59:21.385 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-01 12:59:21.411 UTC [51] LOG:  database system was shut down at 2026-12-01 12:59:19 UTC
+db-1   | 2026-12-01 12:59:21.425 UTC [48] LOG:  database system is ready to accept connections
+db-1   |  done
+db-1   | server started
+db-1   | CREATE DATABASE
+db-1   | 
+db-1   | 
+db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1   | 
+db-1   | waiting for server to shut down...2026-12-01 12:59:21.632 UTC [48] LOG:  received fast shutdown request
+db-1   | .2026-12-01 12:59:21.641 UTC [48] LOG:  aborting any active transactions
+db-1   | 2026-12-01 12:59:21.644 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+db-1   | 2026-12-01 12:59:21.644 UTC [49] LOG:  shutting down
+db-1   | 2026-12-01 12:59:21.651 UTC [49] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-01 12:59:22.127 UTC [49] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.049 s, sync=0.399 s, total=0.483 s; sync files=301, longest=0.008 s, average=0.002 s; distance=4273 kB, estimate=4273 kB; lsn=0/191F0E0, redo lsn=0/191F0E0
+db-1   | 2026-12-01 12:59:22.141 UTC [48] LOG:  database system is shut down
+db-1   |  done
+db-1   | server stopped
+db-1   | 
+db-1   | PostgreSQL init process complete; ready for start up.
+db-1   | 
+app-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+app-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+db-1   | 2026-12-01 12:59:22.287 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1   | 2026-12-01 12:59:22.287 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+app-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+app-1  |  =========|_|==============|___/=/_/_/_/
+app-1  | 
+app-1  |  :: Spring Boot ::                (v3.5.5)
+db-1   | 2026-12-01 12:59:22.287 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-01 12:59:22.304 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-01 12:59:22.322 UTC [71] LOG:  database system was shut down at 2026-12-01 12:59:22 UTC
+app-1  | 
+app-1  | 2026-12-01T12:59:27.369Z  INFO 1 --- [orders-service] [           main] com.shopflow.orders.OrdersApplication    : Starting OrdersApplication v0.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+app-1  | 2026-12-01T12:59:27.374Z  INFO 1 --- [orders-service] [           main] com.shopflow.orders.OrdersApplication    : No active profile set, falling back to 1 default profile: "default"
+app-1  | 2026-12-01T12:59:28.793Z  INFO 1 --- [orders-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+app-1  | 2026-12-01T12:59:28.864Z  INFO 1 --- [orders-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 2 JPA repository interfaces.
+app-1  | 2026-12-01T12:59:29.718Z  INFO 1 --- [orders-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+app-1  | 2026-12-01T12:59:29.744Z  INFO 1 --- [orders-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+app-1  | 2026-12-01T12:59:29.745Z  INFO 1 --- [orders-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+db-1   | 2026-12-01 12:59:22.335 UTC [1] LOG:  database system is ready to accept connections
+app-1  | 2026-12-01T12:59:29.804Z  INFO 1 --- [orders-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+app-1  | 2026-12-01T12:59:29.806Z  INFO 1 --- [orders-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2353 ms
+app-1  | 2026-12-01T12:59:30.415Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+app-1  | 2026-12-01T12:59:30.701Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6eede35e
+app-1  | 2026-12-01T12:59:30.704Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+app-1  | 2026-12-01T12:59:30.750Z  INFO 1 --- [orders-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://db:5432/orders (PostgreSQL 16.15)
+app-1  | 2026-12-01T12:59:30.811Z  INFO 1 --- [orders-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+app-1  | 2026-12-01T12:59:30.816Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.027s)
+app-1  | 2026-12-01T12:59:30.839Z  INFO 1 --- [orders-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+app-1  | 2026-12-01T12:59:30.925Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+app-1  | 2026-12-01T12:59:30.939Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+app-1  | 2026-12-01T12:59:31.013Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed products"
+app-1  | 2026-12-01T12:59:31.039Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.050s)
+app-1  | 2026-12-01T12:59:31.187Z  INFO 1 --- [orders-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+app-1  | 2026-12-01T12:59:31.265Z  INFO 1 --- [orders-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+app-1  | 2026-12-01T12:59:31.311Z  INFO 1 --- [orders-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+app-1  | 2026-12-01T12:59:31.726Z  INFO 1 --- [orders-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+app-1  | 2026-12-01T12:59:31.836Z  INFO 1 --- [orders-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+app-1  | 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+app-1  | 	Database driver: undefined/unknown
+app-1  | 	Database version: 16.15
+app-1  | 	Autocommit mode: undefined/unknown
+app-1  | 	Isolation level: undefined/unknown
+app-1  | 	Minimum pool size: undefined/unknown
+app-1  | 	Maximum pool size: undefined/unknown
+app-1  | 2026-12-01T12:59:33.044Z  INFO 1 --- [orders-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+app-1  | 2026-12-01T12:59:33.087Z  INFO 1 --- [orders-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+app-1  | 2026-12-01T12:59:34.156Z  INFO 1 --- [orders-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+app-1  | 2026-12-01T12:59:34.256Z  INFO 1 --- [orders-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+app-1  | 2026-12-01T12:59:34.283Z  INFO 1 --- [orders-service] [           main] com.shopflow.orders.OrdersApplication    : Started OrdersApplication in 7.65 seconds (process running for 8.393)
+app-1  | 2026-12-01T12:59:36.092Z  INFO 1 --- [orders-service] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+app-1  | 2026-12-01T12:59:36.093Z  INFO 1 --- [orders-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+app-1  | 2026-12-01T12:59:36.096Z  INFO 1 --- [orders-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms

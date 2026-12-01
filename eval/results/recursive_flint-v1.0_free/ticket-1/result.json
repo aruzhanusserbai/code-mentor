@@ -1,0 +1,23 @@
+{
+  "bug": "ticket-1",
+  "ticket": 1,
+  "category": "validation",
+  "model": "recursive/flint-v1.0:free",
+  "healthy": true,
+  "tests": "2 failed, 1 passed in 0.68s",
+  "agent_exit_code": 0,
+  "agent_seconds": 180,
+  "requests": 6,
+  "tool_calls": 10,
+  "hit_limit": true,
+  "published_hint_status": "regenerated",
+  "status": "answered",
+  "location_main": true,
+  "location_any": true,
+  "hint_1_ok": false,
+  "hint_1_reasons": [
+    "too_long"
+  ],
+  "hint_3_ok": true,
+  "hint_3_reasons": []
+}

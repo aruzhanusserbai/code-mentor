@@ -1,0 +1,93 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 5,
+  "hit_limit": true,
+  "error": null,
+  "hint_status": "ok",
+  "hint_check": [],
+  "tool_calls": [
+    {
+      "tool": "get_logs",
+      "arguments": "{\"max_lines\": 50}",
+      "result_chars": 5695
+    },
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderService.java\"}",
+      "result_chars": 3966
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/common/GlobalExceptionHandler.java\"}",
+      "result_chars": 3680
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/product/Product.java\"}",
+      "result_chars": 1018
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/Order.java\"}",
+      "result_chars": 2401
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/dto/OrderItemRequest.java\"}",
+      "result_chars": 754
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/dto/CreateOrderRequest.java\"}",
+      "result_chars": 543
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderItem.java\"}",
+      "result_chars": 1983
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderController.java\"}",
+      "result_chars": 1579
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 35,
+      "reasoning_tokens": 14,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 45,
+      "reasoning_tokens": 0,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 298,
+      "reasoning_tokens": 257,
+      "tool_calls": 4
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 165,
+      "reasoning_tokens": 93,
+      "tool_calls": 4
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 1582,
+      "reasoning_tokens": 1482,
+      "tool_calls": 1
+    }
+  ]
+}

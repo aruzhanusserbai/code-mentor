@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/tickets/ticket_1/test_ticket_1.py::test_empty_items_returns_400 FAILED [ 33%]
+tests/tickets/ticket_1/test_ticket_1.py::test_missing_items_returns_400 FAILED [ 66%]
+tests/tickets/ticket_1/test_ticket_1.py::test_valid_order_is_still_created PASSED [100%]
+
+================================== FAILURES ===================================
+________________________ test_empty_items_returns_400 _________________________
+tests\tickets\ticket_1\test_ticket_1.py:15: in test_empty_items_returns_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 500: {"status":500,"error":"Internal server error"}
+_______________________ test_missing_items_returns_400 ________________________
+tests\tickets\ticket_1\test_ticket_1.py:21: in test_missing_items_returns_400
+    assert_error_body(response, 400)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 400, got 500: {"status":500,"error":"Internal server error"}
+=========================== short test summary info ===========================
+FAILED tests/tickets/ticket_1/test_ticket_1.py::test_empty_items_returns_400
+FAILED tests/tickets/ticket_1/test_ticket_1.py::test_missing_items_returns_400
+========================= 2 failed, 1 passed in 0.68s =========================

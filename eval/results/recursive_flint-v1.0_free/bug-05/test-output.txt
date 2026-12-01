@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+eval/bugs/tests/ticket_5/test_ticket_5.py::test_missing_order_returns_404 FAILED [100%]
+
+================================== FAILURES ===================================
+_______________________ test_missing_order_returns_404 ________________________
+eval\bugs\tests\ticket_5\test_ticket_5.py:14: in test_missing_order_returns_404
+    assert_error_body(response, 404)
+tests\tickets\helpers.py:8: in assert_error_body
+    assert response.status_code == expected_status, (
+E   AssertionError: expected HTTP 404, got 200:
+=========================== short test summary info ===========================
+FAILED eval/bugs/tests/ticket_5/test_ticket_5.py::test_missing_order_returns_404
+============================== 1 failed in 0.56s ==============================

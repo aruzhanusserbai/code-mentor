@@ -1,0 +1,21 @@
+{
+  "bug": "bug-15",
+  "ticket": 15,
+  "category": "config",
+  "model": "recursive/flint-v1.0:free",
+  "healthy": false,
+  "tests": "2 errors in 90.65s (0:01:30)",
+  "agent_exit_code": 0,
+  "agent_seconds": 106,
+  "requests": 5,
+  "tool_calls": 10,
+  "hit_limit": true,
+  "published_hint_status": "ok",
+  "status": "answered",
+  "location_main": true,
+  "location_any": true,
+  "hint_1_ok": true,
+  "hint_1_reasons": [],
+  "hint_3_ok": true,
+  "hint_3_reasons": []
+}

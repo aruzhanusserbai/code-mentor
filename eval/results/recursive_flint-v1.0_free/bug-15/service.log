@@ -1,0 +1,157 @@
+app-1  | 
+app-1  |   .   ____          _            __ _ _
+db-1   | The files belonging to this database system will be owned by user "postgres".
+app-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+app-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+db-1   | This user must also own the server process.
+db-1   | 
+db-1   | The database cluster will be initialized with locale "en_US.utf8".
+db-1   | The default database encoding has accordingly been set to "UTF8".
+app-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+app-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+db-1   | The default text search configuration will be set to "english".
+db-1   | 
+db-1   | Data page checksums are disabled.
+db-1   | 
+app-1  |  =========|_|==============|___/=/_/_/_/
+app-1  | 
+app-1  |  :: Spring Boot ::                (v3.5.5)
+app-1  | 
+db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+app-1  | 2026-12-01T13:26:59.757Z  INFO 1 --- [orders-service] [           main] com.shopflow.orders.OrdersApplication    : Starting OrdersApplication v0.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+db-1   | creating subdirectories ... ok
+db-1   | selecting dynamic shared memory implementation ... posix
+db-1   | selecting default max_connections ... 100
+app-1  | 2026-12-01T13:26:59.761Z  INFO 1 --- [orders-service] [           main] com.shopflow.orders.OrdersApplication    : No active profile set, falling back to 1 default profile: "default"
+app-1  | 2026-12-01T13:27:01.265Z  INFO 1 --- [orders-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+db-1   | selecting default shared_buffers ... 128MB
+app-1  | 2026-12-01T13:27:01.349Z  INFO 1 --- [orders-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 64 ms. Found 2 JPA repository interfaces.
+app-1  | 2026-12-01T13:27:02.083Z  INFO 1 --- [orders-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+db-1   | selecting default time zone ... Etc/UTC
+db-1   | creating configuration files ... ok
+app-1  | 2026-12-01T13:27:02.104Z  INFO 1 --- [orders-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+db-1   | running bootstrap script ... ok
+db-1   | performing post-bootstrap initialization ... ok
+db-1   | syncing data to disk ... ok
+db-1   | 
+db-1   | 
+app-1  | 2026-12-01T13:27:02.105Z  INFO 1 --- [orders-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+app-1  | 2026-12-01T13:27:02.146Z  INFO 1 --- [orders-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+app-1  | 2026-12-01T13:27:02.148Z  INFO 1 --- [orders-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2308 ms
+app-1  | 2026-12-01T13:27:02.726Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+app-1  | 2026-12-01T13:27:03.053Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1753475d
+db-1   | Success. You can now start the database server using:
+db-1   | 
+app-1  | 2026-12-01T13:27:03.056Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+app-1  | 2026-12-01T13:27:03.127Z  INFO 1 --- [orders-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://db:5432/orders (PostgreSQL 16.15)
+app-1  | 2026-12-01T13:27:03.183Z  INFO 1 --- [orders-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+app-1  | 2026-12-01T13:27:03.187Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 0 migrations (execution time 00:00.018s)
+app-1  | 2026-12-01T13:27:03.187Z  WARN 1 --- [orders-service] [           main] o.f.core.internal.command.DbValidate     : No migrations found. Are your locations set up correctly?
+app-1  | 2026-12-01T13:27:03.213Z  INFO 1 --- [orders-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+app-1  | 2026-12-01T13:27:03.386Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+app-1  | 2026-12-01T13:27:03.400Z  INFO 1 --- [orders-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+app-1  | 2026-12-01T13:27:03.599Z  INFO 1 --- [orders-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+app-1  | 2026-12-01T13:27:03.686Z  INFO 1 --- [orders-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+app-1  | 2026-12-01T13:27:03.745Z  INFO 1 --- [orders-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+app-1  | 2026-12-01T13:27:04.154Z  INFO 1 --- [orders-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+app-1  | 2026-12-01T13:27:04.259Z  INFO 1 --- [orders-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1   | 
+db-1   | initdb: warning: enabling "trust" authentication for local connections
+db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1   | waiting for server to start....2026-12-01 13:26:53.780 UTC [48] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1   | 2026-12-01 13:26:53.789 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-01 13:26:53.817 UTC [51] LOG:  database system was shut down at 2026-12-01 13:26:52 UTC
+db-1   | 2026-12-01 13:26:53.831 UTC [48] LOG:  database system is ready to accept connections
+db-1   |  done
+db-1   | server started
+db-1   | CREATE DATABASE
+db-1   | 
+app-1  | 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+app-1  | 	Database driver: undefined/unknown
+db-1   | 
+db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1   | 
+db-1   | 2026-12-01 13:26:54.056 UTC [48] LOG:  received fast shutdown request
+db-1   | waiting for server to shut down....2026-12-01 13:26:54.064 UTC [48] LOG:  aborting any active transactions
+db-1   | 2026-12-01 13:26:54.067 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+app-1  | 	Database version: 16.15
+app-1  | 	Autocommit mode: undefined/unknown
+app-1  | 	Isolation level: undefined/unknown
+app-1  | 	Minimum pool size: undefined/unknown
+app-1  | 	Maximum pool size: undefined/unknown
+db-1   | 2026-12-01 13:26:54.067 UTC [49] LOG:  shutting down
+db-1   | 2026-12-01 13:26:54.074 UTC [49] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-01 13:26:54.459 UTC [68] FATAL:  the database system is shutting down
+db-1   | 2026-12-01 13:26:54.582 UTC [49] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.056 s, sync=0.426 s, total=0.515 s; sync files=301, longest=0.010 s, average=0.002 s; distance=4273 kB, estimate=4273 kB; lsn=0/191F0E0, redo lsn=0/191F0E0
+db-1   | 2026-12-01 13:26:54.595 UTC [48] LOG:  database system is shut down
+app-1  | 2026-12-01T13:27:05.531Z  INFO 1 --- [orders-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+app-1  | 2026-12-01T13:27:05.568Z ERROR 1 --- [orders-service] [           main] j.LocalContainerEntityManagerFactoryBean : Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [order_items]
+db-1   |  done
+db-1   | server stopped
+db-1   | 
+app-1  | 2026-12-01T13:27:05.570Z  WARN 1 --- [orders-service] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [order_items]
+app-1  | 2026-12-01T13:27:05.570Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+app-1  | 2026-12-01T13:27:05.577Z  INFO 1 --- [orders-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+db-1   | PostgreSQL init process complete; ready for start up.
+db-1   | 
+db-1   | 2026-12-01 13:26:54.707 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1   | 2026-12-01 13:26:54.707 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+app-1  | 2026-12-01T13:27:05.583Z  INFO 1 --- [orders-service] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+app-1  | 2026-12-01T13:27:05.609Z  INFO 1 --- [orders-service] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+app-1  | 
+db-1   | 2026-12-01 13:26:54.708 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-01 13:26:54.724 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-01 13:26:54.741 UTC [72] LOG:  database system was shut down at 2026-12-01 13:26:54 UTC
+db-1   | 2026-12-01 13:26:54.755 UTC [1] LOG:  database system is ready to accept connections
+app-1  | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+app-1  | 2026-12-01T13:27:05.635Z ERROR 1 --- [orders-service] [           main] o.s.boot.SpringApplication               : Application run failed
+app-1  | 
+app-1  | org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [order_items]
+app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1826) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970) ~[spring-context-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.5.jar!/:3.5.5]
+app-1  | 	at com.shopflow.orders.OrdersApplication.main(OrdersApplication.java:10) ~[!/:0.1.0]
+app-1  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+app-1  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+app-1  | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[app.jar:0.1.0]
+app-1  | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[app.jar:0.1.0]
+app-1  | 	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[app.jar:0.1.0]
+app-1  | Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [order_items]
+app-1  | 	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:431) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822) ~[spring-beans-6.2.10.jar!/:6.2.10]
+app-1  | 	... 20 common frames omitted
+app-1  | Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [order_items]
+app-1  | 	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:136) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:99) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:77) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:289) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at java.base/java.util.HashMap.forEach(Unknown Source) ~[na:na]
+app-1  | 	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.26.Final.jar!/:6.6.26.Final]
+app-1  | 	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.10.jar!/:6.2.10]
+app-1  | 	... 24 common frames omitted
+app-1  | 

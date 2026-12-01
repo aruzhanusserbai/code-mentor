@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "diagnosis": "The cause is in OrderService.create (src/main/java/com/shopflow/orders/order/OrderService.java, around lines 40-59): the order is persisted via orderRepository.save before the remaining items are validated. When a later item references an unknown product, findProduct throws InvalidOrderException, but since that exception is checked, the @Transactional annotation does not mark the transaction for rollback, so the already-saved partial order is committed. The client receives the 400, but the phantom order remains in the list.",
+    "hint_1": "The step that stores a newly built order runs before the whole request has been checked, so a failure along the way can still leave a saved record behind. The failing request gets rejected, yet the stored list afterwards contains it, with only part of the items. Have a look at where in that flow the write happens compared to the checks?",
+    "hint_2": "The problem shows up in the order creation service, in the method that turns the request into a stored order. It saves the order through the persistence layer before the remaining items have been looked up and validated, and then the lookup of the unknown product fails. The thrown problem makes the request fail with a bad request, but the already saved order stays in place. Because the failure happens at that late point, only the earlier items end up attached to the saved order.",
+    "hint_3": "The fix has to make sure that an order whose items cannot all be resolved is never written. Which inputs should be turned away before saving, specifically orders that reference products which do not exist. The check has to happen before anything is stored, and if the write has already started inside a transaction, the failure has to make the whole attempt roll back. That way the client still receives the bad request response, but nothing is left in the stored list. Rejected orders should simply never reach the database."
+  },
+  "level": 1,
+  "published_hint": "The step that stores a newly built order runs before the whole request has been checked, so a failure along the way can still leave a saved record behind. The failing request gets rejected, yet the stored list afterwards contains it, with only part of the items. Have a look at where in that flow the write happens compared to the checks?",
+  "hint_status": "ok"
+}

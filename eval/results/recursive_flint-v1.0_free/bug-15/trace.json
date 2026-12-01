@@ -1,0 +1,93 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 5,
+  "hit_limit": true,
+  "error": null,
+  "hint_status": "ok",
+  "hint_check": [],
+  "tool_calls": [
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "get_logs",
+      "arguments": "{\"max_lines\": 200}",
+      "result_chars": 8039
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/resources/application.yml\"}",
+      "result_chars": 628
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/Order.java\"}",
+      "result_chars": 2401
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderItem.java\"}",
+      "result_chars": 1983
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/resources/db/migration/V1__init.sql\"}",
+      "result_chars": 881
+    },
+    {
+      "tool": "get_logs",
+      "arguments": "{\"contains\": \"Flyway\", \"max_lines\": 100}",
+      "result_chars": 573
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"docker-compose.yml\"}",
+      "result_chars": 685
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/resources/db/migration/V2__seed_products.sql\"}",
+      "result_chars": 392
+    },
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \"src/main/resources\"}",
+      "result_chars": 133
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 85,
+      "reasoning_tokens": 80,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 188,
+      "reasoning_tokens": 146,
+      "tool_calls": 4
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 318,
+      "reasoning_tokens": 316,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 428,
+      "reasoning_tokens": 476,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 1194,
+      "reasoning_tokens": 1112,
+      "tool_calls": 1
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "mode": "debugging",
+  "level": 1,
+  "requests": 6,
+  "hit_limit": true,
+  "error": null,
+  "hint_status": "regenerated",
+  "hint_check": [
+    "too_long"
+  ],
+  "tool_calls": [
+    {
+      "tool": "list_files",
+      "arguments": "{\"path\": \".\"}",
+      "result_chars": 1439
+    },
+    {
+      "tool": "get_logs",
+      "arguments": "{\"max_lines\": 100}",
+      "result_chars": 8038
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderService.java\"}",
+      "result_chars": 3864
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/OrderController.java\"}",
+      "result_chars": 1579
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/common/GlobalExceptionHandler.java\"}",
+      "result_chars": 3680
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/common/OrderNotFoundException.java\"}",
+      "result_chars": 246
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"eval/bugs/tests/ticket_5/test_ticket_5.py\"}",
+      "result_chars": 60
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/common/ErrorResponse.java\"}",
+      "result_chars": 118
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/Order.java\"}",
+      "result_chars": 2401
+    },
+    {
+      "tool": "read_file",
+      "arguments": "{\"path\": \"src/main/java/com/shopflow/orders/order/dto/OrderResponse.java\"}",
+      "result_chars": 1232
+    }
+  ],
+  "llm_requests": [
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 33,
+      "reasoning_tokens": 13,
+      "tool_calls": 2
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 67,
+      "reasoning_tokens": 0,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 160,
+      "reasoning_tokens": 114,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 68,
+      "reasoning_tokens": 0,
+      "tool_calls": 3
+    },
+    {
+      "finish_reason": "tool_calls",
+      "completion_tokens": 1225,
+      "reasoning_tokens": 987,
+      "tool_calls": 1
+    }
+  ]
+}

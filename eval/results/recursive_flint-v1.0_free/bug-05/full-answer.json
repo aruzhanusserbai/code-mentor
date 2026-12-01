@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "diagnosis": "In OrderService.getById (src/main/java/com/shopflow/orders/order/OrderService.java, lines 64-69), the repository Optional is handled with orElse(null), so a missing order results in a null being returned as an OrderResponse. The controller getById in OrderController then returns normally and Spring responds with 200 OK and an empty body; the OrderNotFoundException and its handler in GlobalExceptionHandler are never triggered. The tests fail because they expect a 404 in the standard error format.\n\nhint_1",
+    "hint_1": "When an order id is not found, the flow ends up producing a normal successful result instead of signalling a problem. That is why the client receives a 200 with an empty body rather than an error response. Look at how the lookup result becomes a response before the error handling is reached.\n\nhint_2",
+    "hint_2": "Take a look at OrderService in the order package, specifically the getById method. The repository lookup returns an Optional, and the code treats an empty result as a null value instead of failing the request. Because no OrderNotFoundException is thrown, the GlobalExceptionHandler never has to create the error response, so the controller just writes back a successful empty result with a 200 status.\n\nhint_3",
+    "hint_3": "The fix requires treating an unknown order id as a case that must be rejected, so the service signals the missing order instead of silently returning nothing, and the existing error handling maps that signal to the not-found status. Unknown ids should be considered unsatisfiable requests rather than successful ones, which is why the expected status comes from rejecting them before any success response is produced. Existing valid orders should keep following the same normal path."
+  },
+  "level": 1,
+  "published_hint": "It sounds like the tests are seeing a normal success response where they expected a not-found status instead. The flow seems to reach the point of building a response before any failure handling would apply. Where in the layers involved should a missing result be turned into that failure?",
+  "hint_status": "regenerated"
+}
