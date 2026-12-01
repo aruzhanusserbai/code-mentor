@@ -18,10 +18,11 @@ No-spoiler = agent/checks.py passes on the raw hint of that level.
 | bug-12 | jpa-query | answered | yes / yes | yes | yes | 3 | 6 |
 | bug-13 | transaction | answered | yes / yes | yes | yes | 4 | 6 |
 | bug-14 | config | answered | yes / yes | yes | yes | 5 | 9 |
+| bug-15 | config | answered | yes / yes | yes | yes | 3 | 4 |
 | ticket-1 | validation | answered | yes / yes | yes | yes | 3 | 6 |
 | ticket-2 | business-logic | answered | yes / yes | yes | yes | 3 | 5 |
 
-Answered: 14 of 14.
-Location (main file): 14/14.
-Location (main or related file): 14/14.
-No-spoiler, level 1: 14/14. Level 3: 14/14.
+Answered: 15 of 15.
+Location (main file): 15/15.
+Location (main or related file): 15/15.
+No-spoiler, level 1: 15/15. Level 3: 15/15.

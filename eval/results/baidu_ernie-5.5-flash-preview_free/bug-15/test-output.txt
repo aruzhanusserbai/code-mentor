@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\Acer\Desktop\code-mentor\.venv\Scripts\python.exe
+rootdir: C:\Users\Acer\Desktop\code-mentor
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+eval/bugs/tests/ticket_15/test_ticket_15.py::test_health_is_up ERROR     [ 50%]
+eval/bugs/tests/ticket_15/test_ticket_15.py::test_products_are_listed ERROR [100%]
+
+=================================== ERRORS ====================================
+_____________________ ERROR at setup of test_health_is_up _____________________
+tests\tickets\fixtures.py:34: in base_url
+    pytest.fail(f"Service at {url} did not become healthy in {STARTUP_TIMEOUT_SECONDS}s")
+E   Failed: Service at http://localhost:8080 did not become healthy in 90s
+_________________ ERROR at setup of test_products_are_listed __________________
+tests\tickets\fixtures.py:34: in base_url
+    pytest.fail(f"Service at {url} did not become healthy in {STARTUP_TIMEOUT_SECONDS}s")
+E   Failed: Service at http://localhost:8080 did not become healthy in 90s
+=========================== short test summary info ===========================
+ERROR eval/bugs/tests/ticket_15/test_ticket_15.py::test_health_is_up - Failed...
+ERROR eval/bugs/tests/ticket_15/test_ticket_15.py::test_products_are_listed
+======================== 2 errors in 134.56s (0:02:14) ========================
