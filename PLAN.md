@@ -127,14 +127,17 @@ Ticket bugs are **intentional** and stay in the template.
 - **Baseline:** the same failing test output + code given to the same model,
   without tool use and without the agent's system prompt, with a simple prompt
   ("find the bug"). See DECISIONS.md D32.
-- Compare 2–3 models via OpenRouter (one free, one cheap paid, one strong).
+- Compare 2 free models via OpenRouter that do not train on requests: ERNIE
+  on all 15 bugs, Recursive Flint (built for coding agents) on 5 of them.
+  See DECISIONS.md D36.
 - Results in `eval/results/` and summarized in README.
 
 ## 5. Tools and budget
 
 - Development: Claude Code (paid).
-- Product LLM: OpenRouter. Free tool-use models while developing; paid model
-  (Claude Haiku/Sonnet) for the final eval and demo. Spending limit set on the key.
+- Product LLM: OpenRouter. Free tool-use models that do not train on requests,
+  for development and the eval (D36). A paid model (Claude Haiku/Sonnet) only
+  if the budget allows; then a spending limit is set on the key.
 - No secrets in git: `.env` is git-ignored, `.env.example` is committed,
   CI uses GitHub Secrets.
 

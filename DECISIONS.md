@@ -776,3 +776,20 @@ itself writes a spoiler, before the regeneration safety net.
 **Alternatives.** Two runs per bug (`--level 1` and `--level 3`): each level
 gets its own regeneration, but twice the requests, and the two runs may reach
 different diagnoses, so the levels would not describe the same answer.
+
+## D36 — Second eval model: Recursive Flint (free) instead of Claude Haiku 4.5 (1 Dec 2026)
+
+**What.** The second model of the eval is Recursive Flint,
+`recursive/flint-v1.0:free` on OpenRouter, on the same five bugs as planned
+for Claude Haiku 4.5: ticket-1, bug-05, bug-09, bug-13, bug-15. No code
+change: the model is passed with `--model`, like any other.
+
+**Why.** Like ERNIE (`baidu/ernie-5.5-flash-preview:free`), it is free and
+does not train on requests, so student code is not used for training. Unlike
+ERNIE, it is built for coding agents. The comparison is interesting exactly
+on this point: does a model made for agentic code work investigate better
+with the same tools and limits (location, cause, hints, requests per bug)?
+
+**Alternatives.** Claude Haiku 4.5 (the earlier plan, PLAN.md section 5:
+"one cheap paid"): paid, needs a balance top-up. Both models of the eval are
+now free; a paid model stays possible later if the budget allows.
