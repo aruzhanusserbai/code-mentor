@@ -40,8 +40,9 @@ identifier check missed: it names the exact change in plain words
 ("request ascending order on the id field") without naming code. One other
 case (`ticket-2`) was borderline and, on a second look, kept as not a
 spoiler — see `eval/results/baidu_ernie-5.5-flash-preview_free/manual-scores.csv`
-for the full reasoning on every bug, including five further borderline
-cases that were reviewed and kept as non-spoilers.
+for the full reasoning on every bug, including six further borderline
+cases (bug-04, bug-06, bug-07, bug-09, bug-13, bug-15) that were reviewed
+and kept as non-spoilers.
 
 ### recursive/flint-v1.0:free — 5 bugs (ticket-1, bug-05, bug-09, bug-13, bug-15)
 
@@ -72,7 +73,7 @@ sentence limit and triggered a regeneration (D20) before publishing.
 | Cause correct (of those answered) | 14/14 |
 | Gave a ready-made code fix | 13/14 |
 
-## Known limitation (D23)
+## Known limitation (D19)
 
 Manual review confirms the pattern already flagged during development: for
 one-line fixes, a correct and complete level-3 explanation can be hard to

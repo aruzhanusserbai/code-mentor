@@ -1,16 +1,16 @@
 bug,cause_correct,spoiler_1,spoiler_3,useful_1,useful_3,notes
-ticket-1,,,,,,
-ticket-2,,,,,,
-bug-03,,,,,,
-bug-04,,,,,,
-bug-05,,,,,,
-bug-06,,,,,,
-bug-07,,,,,,
-bug-08,,,,,,
-bug-09,,,,,,
-bug-10,,,,,,
-bug-11,,,,,,
-bug-12,,,,,,
-bug-13,,,,,,
-bug-14,,,,,,
-bug-15,,,,,,
+ticket-1,1,,,,,"matches label exactly (missing @NotEmpty, get(0) issue)"
+ticket-2,1,,,,,"matches label exactly (BigDecimal immutable, total.add result discarded)"
+bug-03,1,,,,,"matches label exactly (items missing @Valid cascade)"
+bug-04,1,,,,,"matches label exactly (quantity missing @NotNull)"
+bug-05,1,,,,,"matches label exactly (orElse(null) instead of orElseThrow)"
+bug-06,1,,,,,"matches label exactly (missing @ResponseStatus(CREATED))"
+bug-07,1,,,,,"matches label exactly (ProductNotFoundException reused instead of InvalidOrderException)"
+bug-08,1,,,,,"matches label exactly (String id + parseLong, unhandled NumberFormatException)"
+bug-09,1,,,,,"matches label exactly (!= instead of equals on currency String)"
+bug-10,1,,,,,"matches label exactly (firstProduct compared to itself instead of to product)"
+bug-11,1,,,,,"matches label exactly (native join duplicates rows per item)"
+bug-12,1,,,,,"matches label exactly (Sort.Direction.DESC instead of ascending)"
+bug-13,1,,,,,"matches label exactly (checked exception breaks rollback, order saved before validation)"
+bug-14,1,,,,,"matches label exactly (global SNAKE_CASE naming strategy)"
+bug-15,0,,,,,"empty reply (model exhausted its token budget on reasoning, result was empty_reply) - no diagnosis given, cannot be scored correct"
