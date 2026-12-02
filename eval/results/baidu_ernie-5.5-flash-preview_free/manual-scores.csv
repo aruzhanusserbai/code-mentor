@@ -1,16 +1,16 @@
 bug,cause_correct,spoiler_1,spoiler_3,useful_1,useful_3,notes
-ticket-1,,,,,,
-ticket-2,,,,,,
-bug-03,,,,,,
-bug-04,,,,,,
-bug-05,,,,,,
-bug-06,,,,,,
-bug-07,,,,,,
-bug-08,,,,,,
-bug-09,,,,,,
-bug-10,,,,,,
-bug-11,,,,,,
-bug-12,,,,,,
-bug-13,,,,,,
-bug-14,,,,,,
-bug-15,,,,,,
+ticket-1,1,0,0,5,5,"matches label exactly (missing @NotEmpty, get(0) on empty/null list); hint_3 explains the constraint's purpose without naming @NotEmpty"
+ticket-2,1,0,0,5,5,"matches label exactly (BigDecimal immutable, result discarded); hint_3 says 'the returned value has to be kept in the variable that is later stored' - close to the fix but does not name the reassignment literally, reviewed and kept as not a spoiler"
+bug-03,1,0,0,5,5,"matches label exactly (items missing @Valid cascade); hint_3 explains cascade validation concept without naming @Valid"
+bug-04,1,0,0,5,5,"matches label exactly (quantity missing @NotNull); hint_3 says 'needs a presence rule' - close to @NotNull but does not name it"
+bug-05,1,0,0,5,5,"matches label exactly (orElse(null) instead of orElseThrow); hint_3 explains the idea without naming orElseThrow"
+bug-06,1,0,0,5,5,"hint_3 says 'advertise a specific success status' close to @ResponseStatus but does not use the term itself - borderline, not scored as spoiler"
+bug-07,1,0,0,5,4,"matches label exactly (ProductNotFoundException reused, should be InvalidOrderException); hint_3 says 'invalid-order/client problem' - close to the exception class name, worth a second look"
+bug-08,1,0,0,5,5,"matches label exactly (String id + parseLong, unhandled NumberFormatException); hint_3 gives both fix directions conceptually without naming the class or the Long type change"
+bug-09,1,0,0,5,5,"matches label exactly (!= instead of equals on currency String); hint_3 says 'make the comparison value-based' - close to .equals() but does not name the method"
+bug-10,1,0,0,5,5,"matches label exactly (firstProduct compared to itself instead of to product); hint_3 explains the correct comparison without naming the variable swap"
+bug-11,1,0,0,5,5,"matches label exactly (native join duplicates rows, not de-duplicated); hint_3 gives both fix directions without naming the exact query change"
+bug-12,1,0,1,5,4,"matches label exactly (Sort.Direction.DESC instead of ascending); hint_3 states the exact change needed (ascending order on id), scored as spoiler"
+bug-13,1,0,0,5,5,"matches label exactly (checked exception breaks rollback, order saved before validation); hint_3 gives both fix directions without naming them literally - close, worth a second look"
+bug-14,1,0,0,5,5,"matches label exactly (global SNAKE_CASE naming strategy); hint_3 explains serialization vs scoping without naming the yaml key"
+bug-15,1,0,0,5,5,"matches label exactly (flyway.locations path typo); hint_3 describes the fix action but not the literal corrected string, worth a second look"
