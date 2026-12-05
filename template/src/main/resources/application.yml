@@ -4,8 +4,6 @@ server:
 spring:
   application:
     name: orders-service
-  jackson:
-    property-naming-strategy: SNAKE_CASE
   web:
     locale: en
     locale-resolver: fixed
@@ -19,7 +17,7 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
-    locations: classpath:db/migrations
+    locations: classpath:db/migration
 
 management:
   endpoints:

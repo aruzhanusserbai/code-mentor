@@ -39,6 +39,7 @@ public class OrderService {
         OrderItemRequest firstItem = request.getItems().get(0);
         Product firstProduct = findProduct(firstItem.getProductId());
         order.setCurrency(firstProduct.getCurrency());
+        reserveStock(firstProduct, firstItem.getQuantity());
 
         BigDecimal total = firstProduct.getPrice().multiply(BigDecimal.valueOf(firstItem.getQuantity()));
         order.addItem(new OrderItem(firstProduct, firstItem.getQuantity(), firstProduct.getPrice()));
@@ -51,6 +52,7 @@ public class OrderService {
             if (firstProduct.getCurrency() != order.getCurrency()) {
                 throw new InvalidOrderException("All products in an order must have the same currency");
             }
+            reserveStock(product, itemRequest.getQuantity());
             BigDecimal lineTotal = product.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
             total = total.add(lineTotal);
             saved.addItem(new OrderItem(product, itemRequest.getQuantity(), product.getPrice()));
@@ -79,5 +81,13 @@ public class OrderService {
     private Product findProduct(Long productId) {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
+    }
+
+    private void reserveStock(Product product, int quantity) throws InvalidOrderException {
+        if (product.getStock() < quantity) {
+            throw new InvalidOrderException("Not enough stock for product " + product.getId());
+        }
+        product.setStock(product.getStock() - quantity);
+        productRepository.save(product);
     }
 }

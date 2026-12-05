@@ -1,15 +1,15 @@
 """Eval bug 13: a rejected order must not be saved, not even partly."""
 
 from helpers import assert_error_body
-from shop import item, list_orders, missing_product_id, post_order, products_in_one_currency
+from shop import item, list_orders, post_order, products
 
 
 def test_rejected_order_is_not_saved(base_url: str) -> None:
-    (product,) = products_in_one_currency(base_url, 1)
-    unknown = {"productId": missing_product_id(base_url), "quantity": 1}
+    product = products(base_url)[0]
+    too_many = product["stock"] + 1000000
     before = list_orders(base_url)
 
-    response = post_order(base_url, [item(product), unknown])
+    response = post_order(base_url, [item(product, quantity=1), item(product, quantity=too_many)])
 
     assert_error_body(response, 400)
     after = list_orders(base_url)

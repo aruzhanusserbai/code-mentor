@@ -23,6 +23,9 @@ public class Product {
     @Column(nullable = false, length = 3)
     private String currency;
 
+    @Column(nullable = false)
+    private int stock;
+
     protected Product() {
     }
 
@@ -40,5 +43,13 @@ public class Product {
 
     public String getCurrency() {
         return currency;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 }
